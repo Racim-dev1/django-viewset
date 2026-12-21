@@ -2,7 +2,6 @@ from .views import ProductViewSet
 from rest_framework.routers import DefaultRouter
 from django.urls import path
 from .views import login_view, signup_view
-from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     path('login/', login_view, name='login'),
@@ -10,8 +9,6 @@ urlpatterns = [
 ]
 
 router = DefaultRouter()
-router.register(
-    'products',
-    ProductViewSet)
+router.register('products', ProductViewSet, basename='product')
 
-urlpatterns = router.urls
+urlpatterns += router.urls

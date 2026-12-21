@@ -82,20 +82,22 @@ def signup_view(request):
         email = request.POST.get('email', '').strip()
         password = request.POST.get('password', '')
         password_confirm = request.POST.get('password_confirm', '')
+        User = get_user_model()
 
         if not username or not email or not password:
             context['error'] = 'Please complete all fields.'
         elif password != password_confirm:
             context['error'] = 'Passwords do not match.'
-        elif get_user_model().objects.filter(username=username).exists():
+        elif User.objects.filter(username=username).exists():
             context['error'] = 'This username is already taken.'
         else:
             try:
-                validate_password(password)
+                candidate = User(username=username, email=email)
+                validate_password(password, user=candidate)
             except ValidationError as error:
                 context['error'] = ' '.join(error.messages)
             else:
-                user = get_user_model().objects.create_user(
+                user = User.objects.create_user(
                     username=username,
                     email=email,
                     password=password,
