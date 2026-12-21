@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account</title>
+    <link rel="stylesheet" href="{% static 'shoes/css/signup.css' %}">
+</head>
+<body>
+    <main class="signup-page">
+        <section class="signup-card" aria-labelledby="signup-title">
+            <h1 id="signup-title">Create account</h1>
+            <p class="signup-subtitle">Join us and start shopping</p>
+
+            {% if error %}
+                <div class="signup-error" role="alert">{{ error }}</div>
+            {% endif %}
+
+            <form class="signup-form" method="post">
+                {% csrf_token %}
+                <label for="username">Username</label>
+                <input id="username" type="text" name="username" value="{{ username|default:'' }}" autocomplete="username" required>
+
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" value="{{ email|default:'' }}" autocomplete="email" required>
+
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" autocomplete="new-password" required>
+
+                <label for="password_confirm">Confirm password</label>
+                <input id="password_confirm" type="password" name="password_confirm" autocomplete="new-password" required>
+
+                <button type="submit">Create account</button>
+            </form>
+
+            <p class="signup-login-link">Already have an account? <a href="{% url 'login' %}">Login</a></p>
+        </section>
+    </main>
+</body>
+</html>
